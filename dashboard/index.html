@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firstlight — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div>
+      <h1>FIRSTLIGHT <span>token launch radar</span></h1>
+      <p class="sub">Every pre-token protocol in the snapshot, priced by a model fitted on the ones that already launched — and tested twice, held out, before it ranks anything.</p>
+    </div>
+    <div class="asof" id="asof"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="strip" id="integrity"></div>
+</header>
+
+<main>
+  <section class="panel" id="method">
+    <h2>How the number is made</h2>
+    <p id="method-text"></p>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug">
+      <select id="cat"><option value="">All categories</option></select>
+      <select id="verdict">
+        <option value="">All verdicts</option><option>FARM</option><option>WATCH</option><option>SKIP</option>
+      </select>
+      <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+      <select id="sort">
+        <option value="rank">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="odds">Sort: launch odds</option>
+        <option value="net">Sort: net $/hour</option>
+        <option value="growth">Sort: 7d growth</option>
+        <option value="age">Sort: days tracked</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+          <th>Days</th><th>Odds</th><th>Implied value</th><th>Farm verdict</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel detail" id="detail" hidden>
+    <button class="close" id="close">Close detail</button>
+    <div id="detail-body"></div>
+  </section>
+
+  <section class="panel">
+    <h2>All 758 protocols, accounted for</h2>
+    <div class="lanes" id="lanes"></div>
+    <p class="fine">Protocols whose token already trades are never ranked here: the priced ones are the comps the model is fitted on, and the rest are set aside with the reason shown. A protocol on this board "records no token" in the snapshot — that is DefiLlama's record, not proof that none exists.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Firstlight prices a launch with a power law fitted from the snapshot's priced peers (with a shrunk per-category tilt), adjusted for 7-day growth and time tracked with no token. Farm verdicts assume a launch distributes 1.5% of implied value to early users and a typical farmer earns 1% of that pool; costs and hours are the plan's own. Implied values are this radar's claims, not predictions of whether or when a token is issued.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
